@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191c19">
+  <meta name="description" content="Ruang 85, desktop web dengan pengelola file, editor teks, dan kalkulator.">
+  <title>Ruang 85</title>
+  <link rel="icon" type="image/png" href="./assets/mark.png">
+  <link rel="stylesheet" href="./assets/desktop.css">
+  <script type="module" src="./assets/desktop.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#desktop">Ke ruang kerja</a>
+  <header class="system-bar">
+    <div class="wordmark">
+      <span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Ruang <strong>85</strong></span>
+    </div>
+    <div class="system-tools">
+      <button id="tile-windows" class="button system-button" type="button" aria-label="Susun jendela berdampingan" title="Susun jendela berdampingan" disabled>
+        <span class="tile-icon" aria-hidden="true"></span><span class="tile-label">Susun jendela</span>
+      </button>
+      <div class="clock">
+        <time id="system-time"></time>
+        <span id="system-date"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="desktop-shell">
+    <nav class="launcher" aria-label="Aplikasi">
+      <button type="button" class="launcher-button" data-open="files" aria-label="Buka Pengelola File" disabled>
+        <span class="app-icon folder-icon" aria-hidden="true"></span>
+        <span>File</span>
+      </button>
+      <button type="button" class="launcher-button" data-open="editor" aria-label="Buka Editor Teks" disabled>
+        <span class="app-icon editor-icon" aria-hidden="true"></span>
+        <span>Editor</span>
+      </button>
+      <button type="button" class="launcher-button" data-open="calculator" aria-label="Buka Kalkulator" disabled>
+        <span class="app-icon calculator-icon" aria-hidden="true"></span>
+        <span>Kalkulator</span>
+      </button>
+    </nav>
+
+    <main id="desktop" class="desktop-stage" tabindex="-1">
+      <div id="desktop-message" class="desktop-message" role="status">Memuat Ruang 85…</div>
+      <div id="windows" class="windows">
+        <section id="files-window" class="window files-window" data-app="files" aria-labelledby="files-title" hidden>
+          <header class="window-titlebar">
+            <h1 id="files-title"><span class="window-icon" aria-hidden="true">▤</span> Pengelola File</h1>
+            <div class="window-controls">
+              <button type="button" data-window="minimize" aria-label="Minimalkan Pengelola File" title="Minimalkan">−</button>
+              <button type="button" data-window="maximize" aria-label="Perbesar Pengelola File" title="Perbesar">□</button>
+              <button type="button" data-window="close" aria-label="Tutup Pengelola File" title="Tutup">×</button>
+            </div>
+          </header>
+          <div class="path-bar">
+            <button id="parent-folder" type="button" class="button small-button" title="Ke folder induk" aria-label="Ke folder induk" disabled>↑</button>
+            <nav id="file-path" class="file-path" aria-label="Lokasi folder"></nav>
+          </div>
+          <div class="toolbar file-toolbar">
+            <button type="button" class="button primary-button" id="new-file">Berkas baru</button>
+            <button type="button" class="button" id="new-folder">Folder baru</button>
+            <button type="button" class="button" id="import-file">Impor</button>
+            <input type="file" id="file-input" accept="text/*,.txt,.md,.csv,.log,.json,.ini,.xml,.yaml,.yml" hidden>
+          </div>
+          <div class="file-grid">
+            <div class="file-list-heading"><span>Nama</span><span>Ukuran</span></div>
+            <ul id="file-list" class="file-list" aria-label="Isi folder"></ul>
+            <p id="empty-folder" class="empty-folder" hidden>Folder ini masih kosong.</p>
+          </div>
+          <div class="toolbar selection-toolbar">
+            <button type="button" class="button" id="open-file" disabled>Buka</button>
+            <button type="button" class="button" id="rename-file" disabled>Ubah nama</button>
+            <button type="button" class="button" id="download-file" disabled>Unduh</button>
+            <button type="button" class="button delete-button" id="delete-file" disabled>Hapus</button>
+          </div>
+          <footer class="window-status"><span id="file-count"></span><span id="file-selection"></span></footer>
+        </section>
+
+        <section id="editor-window" class="window editor-window" data-app="editor" aria-labelledby="editor-title" hidden>
+          <header class="window-titlebar">
+            <h2 id="editor-title"><span class="window-icon" aria-hidden="true">▧</span> Editor Teks</h2>
+            <div class="window-controls">
+              <button type="button" data-window="minimize" aria-label="Minimalkan Editor Teks" title="Minimalkan">−</button>
+              <button type="button" data-window="maximize" aria-label="Perbesar Editor Teks" title="Perbesar">□</button>
+              <button type="button" data-window="close" aria-label="Tutup Editor Teks" title="Tutup">×</button>
+            </div>
+          </header>
+          <div class="toolbar editor-toolbar">
+            <button type="button" class="button" id="editor-new">Baru</button>
+            <button type="button" class="button primary-button" id="editor-save" title="Simpan (Ctrl+S)" disabled>Simpan</button>
+            <button type="button" class="button" id="editor-download" disabled>Unduh</button>
+          </div>
+          <div class="document-bar">
+            <span id="document-name">Editor kosong</span>
+            <span id="document-state"></span>
+          </div>
+          <textarea id="editor-text" class="paper" aria-label="Isi berkas teks" spellcheck="false" placeholder="Buka berkas atau klik Baru untuk mulai menulis." disabled></textarea>
+          <footer class="window-status"><span id="editor-count">0 baris</span><span>UTF-8</span></footer>
+        </section>
+
+        <section id="calculator-window" class="window calculator-window" data-app="calculator" aria-labelledby="calculator-title" hidden>
+          <header class="window-titlebar">
+            <h2 id="calculator-title"><span class="window-icon" aria-hidden="true">▦</span> Kalkulator</h2>
+            <div class="window-controls">
+              <button type="button" data-window="minimize" aria-label="Minimalkan Kalkulator" title="Minimalkan">−</button>
+              <button type="button" data-window="maximize" aria-label="Perbesar Kalkulator" title="Perbesar">□</button>
+              <button type="button" data-window="close" aria-label="Tutup Kalkulator" title="Tutup">×</button>
+            </div>
+          </header>
+          <div class="calculator-body">
+            <div class="calculation-display">
+              <div id="calculation-history" class="calculation-history" aria-live="polite"></div>
+              <input id="calculator-input" type="text" aria-label="Perhitungan" inputmode="decimal" maxlength="256" spellcheck="false" autocomplete="off" placeholder="0">
+            </div>
+            <div class="calculator-keys" id="calculator-keys" aria-label="Tombol kalkulator">
+              <button type="button" data-key="clear" aria-label="Bersihkan perhitungan">C</button>
+              <button type="button" data-key="backspace" aria-label="Hapus satu karakter">⌫</button>
+              <button type="button" data-key="%" aria-label="Persen">%</button>
+              <button type="button" class="operator" data-key="÷" aria-label="Bagi">÷</button>
+              <button type="button" data-key="7">7</button>
+              <button type="button" data-key="8">8</button>
+              <button type="button" data-key="9">9</button>
+              <button type="button" class="operator" data-key="×" aria-label="Kali">×</button>
+              <button type="button" data-key="4">4</button>
+              <button type="button" data-key="5">5</button>
+              <button type="button" data-key="6">6</button>
+              <button type="button" class="operator" data-key="−" aria-label="Kurang">−</button>
+              <button type="button" data-key="1">1</button>
+              <button type="button" data-key="2">2</button>
+              <button type="button" data-key="3">3</button>
+              <button type="button" class="operator" data-key="+" aria-label="Tambah">+</button>
+              <button type="button" data-key="0">0</button>
+              <button type="button" data-key="." aria-label="Desimal">.</button>
+              <button type="button" data-key="(" aria-label="Kurung buka">(</button>
+              <button type="button" data-key=")" aria-label="Kurung tutup">)</button>
+              <button type="button" class="equals" data-key="equals" aria-label="Hitung">=</button>
+            </div>
+            <p id="calculator-message" class="calculator-message" role="status"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="taskbar">
+    <nav id="open-apps" class="open-apps" aria-label="Aplikasi terbuka"></nav>
+    <div class="session-info">
+      <span id="notice" class="notice" role="status"></span>
+      <span id="storage-status" class="storage-status" hidden><span aria-hidden="true"></span><span id="storage-label"></span></span>
+    </div>
+  </footer>
+
+  <dialog class="name-dialog" id="name-dialog" aria-labelledby="dialog-title">
+    <form id="name-form">
+      <h2 id="dialog-title"></h2>
+      <div class="dialog-content">
+        <label for="entry-name">Nama</label>
+        <input id="entry-name" type="text" required autocomplete="off" maxlength="120">
+        <p id="name-error" class="name-error" role="status"></p>
+      </div>
+      <div class="dialog-actions">
+        <button id="cancel-name" class="button" type="button">Batal</button>
+        <button id="confirm-name" class="button primary-button" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("desktop-message").textContent =
+        "Buka Ruang 85 lewat alamat GitHub Pages atau server HTTP lokal.";
+    }
+  </script>
+  <noscript>Aktifkan JavaScript untuk membuka desktop Ruang 85.</noscript>
+</body>
+</html>
